@@ -1,7 +1,7 @@
 {
   "name": "mcp-server-mojaq",
   "version": "1.0.0",
-  "description": "Read-only MCP server for MOJAQ — ask Claude, Claude Code or Cursor about your EU-hosted app's deploys, errors, logs, uptime, analytics and incidents.",
+  "description": "Read-only MCP server for MOJAQ \u2014 ask Claude, Claude Code or Cursor about your EU-hosted app's deploys, errors, logs, uptime, analytics and incidents.",
   "type": "module",
   "bin": {
     "mcp-server-mojaq": "index.js"
@@ -30,5 +30,13 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^3.23.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mojaqhq/mcp-server-mojaq.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mojaqhq/mcp-server-mojaq/issues"
+  },
+  "author": "MOJAQ"
 }
