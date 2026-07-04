@@ -18,12 +18,15 @@ import { z } from 'zod';
 const API_URL = (process.env.MOJAQ_API_URL || 'https://api.mojaq.com').replace(/\/+$/, '');
 const API_KEY = process.env.MOJAQ_API_KEY;
 
-if (!API_KEY) {
-  console.error('mcp-server-mojaq: MOJAQ_API_KEY is required. Get one at https://mojaq.com/app/api-keys');
-  process.exit(1);
-}
+// Note: we intentionally do NOT exit when MOJAQ_API_KEY is unset. The server must
+// still start and answer introspection (initialize / tools/list) so MCP clients and
+// registries can list its tools without credentials. The key is required only when a
+// tool is actually invoked (checked in apiGet below).
 
 async function apiGet(path, params = {}) {
+  if (!API_KEY) {
+    throw new Error('MOJAQ_API_KEY is not set. Add it to this server\'s "env" in your MCP client config — get a key at https://mojaq.com/app/api-keys');
+  }
   const url = new URL(API_URL + path);
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v));
